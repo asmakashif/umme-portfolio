@@ -1,0 +1,49 @@
+name: Build and publish Angular portfolio
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'angular-portfolio/**'
+      - '.github/workflows/deploy-angular-portfolio.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: angular-portfolio/package-lock.json
+      - name: Configure contact service
+        run: |
+          node -e "const fs = require('node:fs'); const url = process.env.SUPABASE_FUNCTION_URL || ''; const key = process.env.SUPABASE_ANON_KEY || ''; const config = { enabled: Boolean(url && key), functionUrl: url, anonKey: key }; fs.writeFileSync('src/environments/environment.ts', 'export const contactConfig = ' + JSON.stringify(config, null, 2) + ';\\n');"
+        working-directory: angular-portfolio
+        env:
+          SUPABASE_FUNCTION_URL: ${{ secrets.SUPABASE_FUNCTION_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      - name: Install dependencies
+        run: npm ci
+        working-directory: angular-portfolio
+      - name: Build Angular site
+        run: npm run build
+        working-directory: angular-portfolio
+      - name: Publish to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: angular-portfolio/dist/asma-portfolio/browser
+          publish_branch: gh-pages
+
