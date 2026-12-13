@@ -1,0 +1,90 @@
+<div class="portfolio" [class.light-theme]="!darkMode">
+  <header class="top-shell">
+    <nav class="top-nav" aria-label="Main navigation">
+      <a class="wordmark" href="#home" (click)="closeMenu()">Asma<span>.</span></a>
+      <div class="nav-menu" [class.menu-open]="menuOpen">
+        <a href="#about" (click)="closeMenu()">About</a>
+        <a href="#skills" (click)="closeMenu()">Skills</a>
+        <a href="#projects" (click)="closeMenu()">Projects</a>
+        <a href="#experience" (click)="closeMenu()">Experience</a>
+        <a class="nav-contact" href="#contact" (click)="closeMenu()">Contact me <span>↗</span></a>
+      </div>
+      <div class="nav-controls">
+        <button class="theme-toggle" type="button" (click)="toggleTheme()" [attr.aria-label]="darkMode ? 'Switch to light theme' : 'Switch to dark theme'">{{ darkMode ? '☼' : '☾' }}</button>
+        <button class="menu-toggle" type="button" (click)="menuOpen = !menuOpen" [attr.aria-expanded]="menuOpen" aria-label="Toggle navigation">{{ menuOpen ? '×' : '☰' }}</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-glow glow-left"></div><div class="hero-glow glow-right"></div>
+      <div class="hero-content">
+        <div class="social-links">
+          <a href="https://linkedin.com/in/ummeasma49b392187" target="_blank" rel="noreferrer" aria-label="LinkedIn">in</a>
+          <a href="https://github.com/asmakashif" target="_blank" rel="noreferrer" aria-label="GitHub">⌘</a>
+        </div>
+        <p class="hero-kicker"><span class="pulse-dot"></span> SENIOR SOFTWARE DEVELOPER · BENGALURU, INDIA</p>
+        <h1>Hi, I’m <span>Asma Sultana</span></h1>
+        <h2>Senior Angular Developer <b>|</b> Frontend Developer</h2>
+        <p class="hero-lede">I turn complex product requirements into clear, responsive web experiences—with thoughtful UI architecture and reliable engineering.</p>
+        <div class="hero-buttons"><a class="button button-primary" href="#projects"><span>✳</span> Explore my work</a><a class="button button-outline" href="#contact"><span>✉</span> Contact me</a></div>
+        <div class="hero-art" aria-label="Abstract Angular interface illustration">
+          <div class="art-glow"></div><div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>
+          <div class="art-badge badge-left">&lt;ui /&gt;</div>
+          <div class="art-window"><div class="window-bar"><i></i><i></i><i></i><span>thoughtful-ui.ts</span></div><div class="window-content"><span class="code-pink">const</span> experience <span class="code-pink">=</span> &#123;<br><span class="code-indent">peopleFirst</span>: <span class="code-lime">true</span>,<br><span class="code-indent">performance</span>: <span class="code-lime">'fast'</span>,<br><span class="code-indent">details</span>: <span class="code-lime">'considered'</span><br>&#125;;</div></div>
+          <div class="art-card card-one"><span class="card-icon">✳</span><span>Angular</span><small>COMPONENTS</small></div>
+          <div class="art-card card-two"><span class="card-icon">↗</span><span>Built to scale</span><small>DESIGN · ENGINEERING</small></div>
+          <div class="art-badge badge-right">7+ yrs</div>
+        </div>
+        <a class="scroll-cue" href="#about">SCROLL TO EXPLORE <span>↓</span></a>
+      </div>
+    </section>
+
+    <section class="content-section about-section" id="about">
+      <div class="section-container">
+        <div class="section-heading"><p class="eyebrow">01 — ABOUT ME</p><h2>Complex work.<br><span>Clear experiences.</span></h2></div>
+        <div class="about-copy"><p>I’m a senior software developer with 7+ years of experience building responsive, high-performance applications with Angular, TypeScript, and modern JavaScript.</p><p>I’ve worked across enterprise ERP, e-commerce, retail, and e-learning products. I enjoy shaping reusable UI, integrating APIs, and tuning the details that make software feel dependable.</p><div class="stat-row"><div><strong>7<span>+</span></strong><small>YEARS IN SOFTWARE</small></div><div><strong>6</strong><small>FEATURED PROJECTS</small></div><div><strong>3K<span>+</span></strong><small>LMS USERS SUPPORTED</small></div></div></div>
+      </div>
+    </section>
+
+    <section class="content-section skills-section" id="skills">
+      <div class="section-container"><div class="section-heading"><p class="eyebrow">02 — MY TOOLKIT</p><h2>Tools I use to<br><span>make things work.</span></h2><p class="section-subtitle">A practical stack for scalable interfaces, connected products, and reliable delivery.</p></div>
+        <div class="skill-grid">@for (group of skillGroups; track group.title) {<article class="skill-card"><span class="skill-symbol">{{ group.title === 'Frontend' ? '◈' : group.title === 'Architecture' ? '⌘' : group.title === 'API & data' ? '↔' : '✳' }}</span><h3>{{ group.title }}</h3><div class="skill-tags">@for (skill of group.items; track skill) {<span>{{ skill }}</span>}</div></article>}</div>
+      </div>
+    </section>
+
+    <section class="content-section projects-section" id="projects">
+      <div class="section-container"><div class="section-heading project-intro"><div><p class="eyebrow">03 — SELECTED WORK</p><h2>Products built<br><span>for real people.</span></h2></div><p class="section-subtitle">A few projects spanning enterprise, retail, and learning experiences.</p></div>
+        <div class="project-grid">@for (project of projects; track project.number) {<article class="project-card"><div class="project-art" [attr.data-index]="project.number"><span class="project-no">{{ project.number }} / 06</span><div class="project-monogram">{{ project.symbol }}</div><div class="project-orbit"></div><span class="project-spark">✳</span><span class="project-chip">{{ project.category }}</span></div><div class="project-details"><h3>{{ project.name }}</h3><p>{{ project.summary }}</p><p class="project-result">{{ project.result }}</p><div class="project-tags">@for (tech of project.stack; track tech) {<span>{{ tech }}</span>}</div></div></article>}</div>
+      </div>
+    </section>
+
+    <section class="content-section experience-section" id="experience">
+      <div class="section-container"><div class="section-heading"><p class="eyebrow">04 — EXPERIENCE</p><h2>Building a little<br><span>better, every day.</span></h2></div>
+        <div class="timeline">@for (job of experience; track job.company) {<article class="timeline-row"><div class="timeline-date">{{ job.dates }}</div><div class="timeline-dot"><span></span></div><div class="timeline-entry"><div class="timeline-title"><h3>{{ job.role }}</h3><span>{{ job.place }}</span></div><p class="timeline-company">{{ job.company }}</p><p>{{ job.summary }}</p></div></article>}</div>
+        <div class="education-card"><span>✳</span><div><small>EDUCATION</small><strong>Bachelor of Engineering, Computer Science</strong><p>Islamiah Institute of Technology · 2015</p></div><div class="certification"><small>CERTIFICATION</small><strong>AWS Certified Cloud Practitioner</strong></div></div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="contact-decoration decor-a"></div><div class="contact-decoration decor-b"></div>
+      <div class="contact-container"><div class="contact-intro"><p class="eyebrow">05 — GET IN TOUCH</p><h2>Have a good<br><span>one in mind?</span></h2><p>Tell me what you’re working on. I’ll get back to you as soon as I can.</p><div class="contact-email"><span>EMAIL ME DIRECTLY</span><a href="mailto:asmakashif204@gmail.com">asmakashif204&#64;gmail.com ↗</a></div><div class="contact-location"><span>⌖</span> Bengaluru, India</div></div>
+        <form class="contact-form" #contactForm="ngForm" (ngSubmit)="submitContact(contactForm)" novalidate>
+          <div class="form-heading"><span>✳</span><div><h3>Send me a message</h3><p>I usually reply within a couple of working days.</p></div></div>
+          <div class="form-grid"><label>Your name<input name="name" type="text" placeholder="Jane Smith" autocomplete="name" required maxlength="100" [(ngModel)]="contact.name"></label><label>Email address<input name="email" type="email" placeholder="jane@example.com" autocomplete="email" required maxlength="254" [(ngModel)]="contact.email"></label></div>
+          <div class="form-grid"><label>Phone <span class="optional">OPTIONAL</span><input name="phone" type="tel" placeholder="Include country code" autocomplete="tel" maxlength="30" [(ngModel)]="contact.phone"></label><label>Subject<input name="subject" type="text" placeholder="What would you like to discuss?" required maxlength="160" [(ngModel)]="contact.subject"></label></div>
+          <label>Your message<textarea name="message" rows="4" placeholder="A little context helps me get back to you..." required minlength="10" maxlength="4000" [(ngModel)]="contact.message"></textarea></label>
+          <label class="honeypot" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off" [(ngModel)]="contact.website"></label>
+          <label class="consent-row"><input name="consent" type="checkbox" required [(ngModel)]="contact.consent"><span>I agree to let Asma store these details and use them to respond to this message.</span></label>
+          <p class="privacy-note">Once connected, your message and details are stored in a private database and used only to respond. Email and text alerts go to Asma; the optional phone is for a callback.</p>
+          @if (formMessage) {<p class="form-status" [class]="'form-status ' + formStatus" role="status" aria-live="polite">{{ formMessage }} @if (formStatus === 'offline' || formStatus === 'error') {<a href="mailto:asmakashif204@gmail.com">Email me directly ↗</a>}</p>}
+          <button class="send-button" type="submit" [disabled]="sending || !contactForm.valid">{{ sending ? 'Sending message…' : 'Send message' }} <span>↗</span></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="wordmark" href="#home">Asma<span>.</span></a><p>Designed with intention. Built in Bengaluru.</p><div><a href="https://linkedin.com/in/ummeasma49b392187" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/asmakashif" target="_blank" rel="noreferrer">GitHub ↗</a><span>© 2026</span></div></footer>
+</div>
+
