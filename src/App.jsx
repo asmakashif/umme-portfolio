@@ -1,49 +1,72 @@
-import { useEffect, useState } from "react"
-import AOS from 'aos'
-import 'aos/dist/aos.css'
-import Navbar from "./components/Navbar"
-import Hero from "./components/Hero"
-import About from "./components/About"
-import Skills from "./components/Skills"
-import Projects from "./components/Projects"
-import Contact from "./components/Contact"
-import Footer from "./components/Footer"
+import { useState } from 'react'
+import { Mail, Moon, Sun, ArrowUpRight, Menu, X } from 'lucide-react'
 
-const App = () => {
-  const [darkMode, setDarkMode] = useState(true)
+const skills = [
+  ['Frontend', 'Angular', 'React', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3 / SCSS', 'Bootstrap'],
+  ['State & APIs', 'RxJS', 'NgRx', 'REST APIs', 'JWT / OAuth', 'Responsive UI'],
+  ['Data & Tools', 'MySQL', 'MongoDB', 'Power BI', 'Git', 'Jira', 'Karma / Jasmine', 'Selenium'],
+  ['Ways of working', 'Agile / Scrum', 'Code reviews', 'Accessibility', 'Performance'],
+]
+const projects = [
+  ['HP Dune', 'Enterprise application development and user experience improvements for HP Dune.', ['Angular', 'TypeScript', 'REST APIs']],
+  ['Epicor BisTrack', 'Improved report performance, reducing report time by 40%.', ['Angular', 'RxJS', 'Performance']],
+  ['The Murgiwala', 'E-commerce experience for browsing and ordering fresh products.', ['Angular', 'Responsive UI']],
+  ['Direct-Buy', 'Digital buying platform with streamlined product discovery and purchase flows.', ['Angular', 'REST APIs']],
+  ['Dhaaji LMS', 'Learning management system supporting more than 3,000 users.', ['Angular', 'NgRx', 'Accessibility']],
+  ['BESCOM IPGRS', 'Public grievance redressal application for tracking requests and resolutions.', ['Angular', 'TypeScript', 'APIs']],
+]
 
-  useEffect(() => {
-    AOS.init({
-      duration: 1000,
-      once: false,
-      offset: 100
-    });
-    document.documentElement.classList.add('dark');
-  }, []);
+export default function App() {
+  const [dark, setDark] = useState(true)
+  const [menu, setMenu] = useState(false)
+  const [status, setStatus] = useState('')
+  const [busy, setBusy] = useState(false)
+  const tone = dark ? 'dark' : 'light'
 
-  useEffect(() => {
-    AOS.refresh()
-  }, [darkMode]) 
+  async function submit(e) {
+    e.preventDefault()
+    setBusy(true); setStatus('')
+    const raw = Object.fromEntries(new FormData(e.currentTarget).entries())
+    const data = { ...raw, subject: raw.subject || 'Portfolio enquiry', consent: true }
+    const endpoint = import.meta.env.VITE_SUPABASE_FUNCTION_URL
+    const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+    try {
+      if (!endpoint || !anonKey) throw new Error('Contact service is not configured yet.')
+      const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: anonKey }, body: JSON.stringify(data) })
+      if (!res.ok) throw new Error('Could not send your message. Please email me directly.')
+      e.currentTarget.reset()
+      setStatus('Thanks! Your message has been sent.')
+    } catch (error) {
+      setStatus(`${error.message} Use the email link below to reach me now.`)
+    } finally { setBusy(false) }
+  }
 
-  const toggleDarkMode = () => {
-    const newMode = !darkMode;
-    setDarkMode(newMode);
-    document.documentElement.classList.toggle('dark');
-  };
-  return (
-    <div className={
-      darkMode 
-      ? 'bg-linear-to-br from-gray-900 via-[#0d182e] to-gray-900 min-h-screen'
-      : 'bg-linear-to-br from-gray-50 to-blue-50 min-h-screen'
-    }>
-      <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode}/>
-      <Hero darkMode={darkMode} />
-      <About darkMode={darkMode}/>
-      <Skills darkMode={darkMode}/>
-      <Projects darkMode={darkMode}/>
-      <Contact darkMode={darkMode}/> 
-      <Footer darkMode={darkMode}/>
-    </div>
-  )
+  return <main className={`site ${tone}`}>
+    <header className="nav-wrap"><nav className="nav">
+      <a className="brand" href="#home">Portfolio<span>.</span></a>
+      <div className={`navlinks ${menu ? 'open' : ''}`}>
+        {['Home', 'About', 'Skills', 'Projects', 'Contact'].map(x => <a key={x} onClick={() => setMenu(false)} href={`#${x.toLowerCase()}`}>{x}</a>)}
+      </div>
+      <div className="nav-actions"><button className="icon-btn" onClick={() => setDark(!dark)} aria-label="Toggle theme">{dark ? <Sun/> : <Moon/>}</button><a className="hire" href="#contact">Hire Me</a><button className="icon-btn mobile-menu" onClick={() => setMenu(!menu)} aria-label="Toggle menu">{menu ? <X/> : <Menu/>}</button></div>
+    </nav></header>
+
+    <section className="hero section" id="home"><div className="hero-copy">
+      <div className="social"><a href="https://www.linkedin.com/in/ummeasma49b392187/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/asmakashif" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+      <p className="eyebrow">Bengaluru, India · 7+ years of experience</p>
+      <h1>Hi, I’m <span>Umme Asma Sultana</span></h1><h2>Senior Software Developer</h2>
+      <p className="intro">I build thoughtful, reliable web experiences and turn complex requirements into clear, maintainable software.</p>
+      <div className="hero-buttons"><a className="button primary" href="#projects">Explore my work <ArrowUpRight size={18}/></a><a className="button outline" href="#contact"><Mail size={18}/> Contact Me</a></div>
+    </div><div className="hero-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="portrait">AS</div><span className="float-tag tag-top">Angular · React</span><span className="float-tag tag-bottom">Building for people</span></div></section>
+
+    <section className="section about" id="about"><div className="section-kicker">01 / ABOUT</div><div className="about-grid"><div className="about-art"><div className="about-frame"><span>AS</span><small>Software with purpose.</small></div></div><article><h2>About <span>Me</span></h2><p>I’m a Senior Software Developer with 7+ years of experience creating and improving web applications. I enjoy solving real product problems, shaping responsive interfaces, and collaborating across teams to deliver quality software.</p><p>My work spans enterprise platforms, e-commerce, learning tools, and public service applications. I care about clean code, thoughtful user experiences, and measurable outcomes.</p><div className="stats"><div><b>7+</b><small>Years experience</small></div><div><b>3K+</b><small>LMS users supported</small></div><div><b>40%</b><small>Faster reporting</small></div></div><a className="text-link" href="https://www.linkedin.com/in/ummeasma49b392187/" target="_blank" rel="noreferrer">More about my experience ↗</a></article></div></section>
+
+    <section className="section shaded" id="skills"><div className="section-kicker">02 / WHAT I DO</div><div className="section-head"><h2>Skills & <span>Tools</span></h2><p>Technologies and practices I use to deliver production-ready applications.</p></div><div className="skill-grid">{skills.map(([group, ...items]) => <article className="skill-card" key={group}><div className="skill-mark">✳</div><h3>{group}</h3><div className="chips">{items.map(item => <span key={item}>{item}</span>)}</div></article>)}</div></section>
+
+    <section className="section" id="projects"><div className="section-kicker">03 / SELECTED WORK</div><div className="section-head"><h2>Featured <span>Projects</span></h2><p>Products and platforms I’ve helped bring to life.</p></div><div className="project-grid">{projects.map(([title, desc, tags], i) => <article className="project-card" key={title}><div className={`project-visual visual-${i+1}`}><span>0{i+1}</span><b>{title}</b><i>✳</i></div><div className="project-body"><div className="project-title"><h3>{title}</h3><ArrowUpRight size={19}/></div><p>{desc}</p><div className="chips">{tags.map(t => <span key={t}>{t}</span>)}</div></div></article>)}</div></section>
+
+    <section className="section contact shaded" id="contact"><div className="section-kicker">04 / LET’S CONNECT</div><div className="contact-grid"><div><h2>Have a project in <span>mind?</span></h2><p>I’m open to conversations about meaningful software and new opportunities. Send me a note and I’ll get back to you.</p><a className="email-link" href="mailto:asmakashif204@gmail.com">asmakashif204@gmail.com ↗</a><p className="contact-note">You can also reach me on <a href="https://www.linkedin.com/in/ummeasma49b392187/" target="_blank" rel="noreferrer">LinkedIn</a>.</p></div><form className="contact-form" onSubmit={submit}><div className="form-row"><label>Name<input name="name" required maxLength="100" placeholder="Your name"/></label><label>Email<input type="email" name="email" required maxLength="254" placeholder="you@example.com"/></label></div><label>Phone <span className="optional">(optional)</span><input type="tel" name="phone" maxLength="30" placeholder="Your phone number"/></label><label>Subject<input name="subject" required maxLength="160" placeholder="What would you like to discuss?"/></label><label>Message<textarea name="message" required minLength="10" maxLength="3000" rows="5" placeholder="Tell me a little about what you have in mind…"/></label><label className="consent"><input type="checkbox" name="consent" required/> I agree that my details may be used to respond to this message.</label><input className="hp" type="text" name="website" tabIndex="-1" autoComplete="off"/><button className="button primary" type="submit" disabled={busy}>{busy ? 'Sending…' : 'Send message'} <ArrowUpRight size={18}/></button>{status && <p className="form-status" role="status">{status}</p>}<small className="privacy">Your details are used only to respond to your message.</small></form></div></section>
+
+    <footer className="footer"><a className="brand" href="#home">Umme Asma<span>.</span></a><span>Senior Software Developer · Bengaluru</span><span>© {new Date().getFullYear()}</span></footer>
+  </main>
 }
-export default App
+

@@ -1,6 +1,6 @@
 # Activate the contact form
 
-The public Angular site stays static on GitHub Pages. Supabase receives submissions, saves them privately, and sends owner notifications from its Edge Function.
+The React/Vite site stays static on GitHub Pages. Supabase receives submissions, saves them privately, and sends owner notifications from its Edge Function.
 
 ## Supabase
 
@@ -21,8 +21,8 @@ The function stores contact entries in `contact_requests`; public/anonymous user
 
 Add these repository Actions secrets under `asmakashif/umme-portfolio` → Settings → Secrets and variables → Actions:
 
-- `SUPABASE_FUNCTION_URL`: `https://<project-ref>.supabase.co/functions/v1/contact`
-- `SUPABASE_ANON_KEY`: the project's public anon key
+- `VITE_SUPABASE_FUNCTION_URL`: `https://<project-ref>.supabase.co/functions/v1/contact`
+- `VITE_SUPABASE_ANON_KEY`: the project's public anon key
 
-Run **Build and publish Angular portfolio** from the Actions tab once. The workflow injects the public client config at build time, builds Angular, and updates `gh-pages`. Do not add a service-role, Resend, or Twilio key to GitHub or browser code.
+The publish workflow builds and updates `gh-pages` on every push to `main`. For local work, create `.env.local` with the same two `VITE_` values. Do not add a service-role, Resend, or Twilio key to GitHub Actions or browser code. Store those credentials only as Supabase Edge Function secrets.
 

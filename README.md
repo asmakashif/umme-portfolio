@@ -1,16 +1,33 @@
-# React + Vite
+# Umme Asma Sultana — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive React/Vite portfolio following the dark, orange-accented layout of the reference site. It includes Tailwind CSS and responsive custom styling.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+From this folder run:
 
-## React Compiler
+```powershell
+npm install
+npm start
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Contact form architecture
 
-## Expanding the ESLint configuration
+The static site sends form submissions to a Supabase Edge Function. The function validates and rate-limits submissions, stores them in a private Postgres table, then sends an email alert through Resend and an SMS alert through Twilio. The visitor phone field is optional.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The Supabase migration, function, and configuration are under `supabase/`. Configure the public client values in `.env.local` for local use. Never put provider secrets in frontend code or commit them to Git.
+
+To connect the form:
+
+1. Create a Supabase project and apply `supabase/migrations/202612140001_contact_requests.sql`.
+2. Deploy the `contact` Edge Function.
+3. Add `OWNER_EMAIL`, `OWNER_PHONE`, `RESEND_API_KEY`, `RESEND_FROM`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, and `TWILIO_FROM` as Supabase Edge Function secrets. Use `supabase/.env.example` as a checklist. Put provider secrets only in Supabase, never in Angular code or GitHub.
+4. Add `VITE_SUPABASE_FUNCTION_URL` and `VITE_SUPABASE_ANON_KEY` as repository Actions secrets. The Pages workflow injects these at build time. The anon key is a public client key; keep the service-role and provider keys private.
+5. Push to `main` to rebuild and deploy the site. Without the two `VITE_SUPABASE_*` repository secrets, the form links visitors to email instead.
+
+Resend requires a verified sender domain. SMS delivery to India depends on the selected Twilio route and its requirements; international SMS can be one-way and may replace the sender ID. Check the current provider rules before enabling it.
+
+## GitHub Pages
+
+The repository workflow builds the app and publishes its browser output to the existing `gh-pages` branch. `npm start` runs the local production preview at `http://localhost:4200/`.
+
