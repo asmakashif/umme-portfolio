@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Mail, Moon, Sun, ArrowUpRight, Menu, X } from 'lucide-react'
+import profilePhoto from './assets/asma-profile.jpeg'
 
 const skills = [
   ['Frontend', 'Angular', 'React', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3 / SCSS', 'Bootstrap'],
@@ -56,7 +57,7 @@ export default function App() {
       <h1>Hi, I’m <span>Umme Asma Sultana</span></h1><h2>Senior Software Developer</h2>
       <p className="intro">I build thoughtful, reliable web experiences and turn complex requirements into clear, maintainable software.</p>
       <div className="hero-buttons"><a className="button primary" href="#projects">Explore my work <ArrowUpRight size={18}/></a><a className="button outline" href="#contact"><Mail size={18}/> Contact Me</a></div>
-    </div><div className="hero-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="portrait">AS</div><span className="float-tag tag-top">Angular · React</span><span className="float-tag tag-bottom">Building for people</span></div></section>
+    </div><div className="hero-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="portrait"><img src={profilePhoto} alt="Umme Asma Sultana"/></div><span className="float-tag tag-top">Angular · React</span><span className="float-tag tag-bottom">Building for people</span></div></section>
 
     <section className="section about" id="about"><div className="section-kicker">01 / ABOUT</div><div className="about-grid"><div className="about-art"><div className="about-frame"><span>AS</span><small>Software with purpose.</small></div></div><article><h2>About <span>Me</span></h2><p>I’m a Senior Software Developer with 7+ years of experience creating and improving web applications. I enjoy solving real product problems, shaping responsive interfaces, and collaborating across teams to deliver quality software.</p><p>My work spans enterprise platforms, e-commerce, learning tools, and public service applications. I care about clean code, thoughtful user experiences, and measurable outcomes.</p><div className="stats"><div><b>7+</b><small>Years experience</small></div><div><b>3K+</b><small>LMS users supported</small></div><div><b>40%</b><small>Faster reporting</small></div></div><a className="text-link" href="https://www.linkedin.com/in/ummeasma49b392187/" target="_blank" rel="noreferrer">More about my experience ↗</a></article></div></section>
 
