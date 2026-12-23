@@ -4,6 +4,7 @@ import profilePhoto from './assets/asma-profile.jpg'
 
 const skills = [
   ['Frontend', 'Angular', 'React', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3 / SCSS', 'Bootstrap'],
+  ['Backend', 'PHP', 'Node.js'],
   ['State & APIs', 'RxJS', 'NgRx', 'REST APIs', 'JWT / OAuth', 'Responsive UI'],
   ['Data & Tools', 'MySQL', 'MongoDB', 'Power BI', 'Git', 'Jira', 'Karma / Jasmine', 'Selenium'],
   ['Ways of working', 'Agile / Scrum', 'Code reviews', 'Accessibility', 'Performance'],
