@@ -28,18 +28,18 @@ export default function App() {
     e.preventDefault()
     setBusy(true); setStatus('')
     const raw = Object.fromEntries(new FormData(e.currentTarget).entries())
-    const data = { ...raw, subject: raw.subject || 'Portfolio enquiry', consent: true }
-    const endpoint = import.meta.env.VITE_SUPABASE_FUNCTION_URL
-    const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
-    try {
-      if (!endpoint || !anonKey) throw new Error('Contact service is not configured yet.')
-      const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: anonKey }, body: JSON.stringify(data) })
-      if (!res.ok) throw new Error('Could not send your message. Please email me directly.')
-      e.currentTarget.reset()
-      setStatus('Thanks! Your message has been sent.')
-    } catch (error) {
-      setStatus(`${error.message} Use the email link below to reach me now.`)
-    } finally { setBusy(false) }
+    const text = [
+      'Portfolio contact request',
+      `Name: ${raw.name}`,
+      `Email: ${raw.email}`,
+      `Phone: ${raw.phone || 'Not provided'}`,
+      `Subject: ${raw.subject || 'Portfolio enquiry'}`,
+      `Message: ${raw.message}`,
+    ].join('\\n')
+    const whatsappUrl = `https://wa.me/919164690169?text=${encodeURIComponent(text)}`
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
+    setStatus('WhatsApp opened with your details. Tap Send in WhatsApp to deliver the message.')
+    setBusy(false)
   }
 
   return <main className={`site ${tone}`}>
