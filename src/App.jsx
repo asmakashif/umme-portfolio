@@ -27,19 +27,24 @@ export default function App() {
   async function submit(e) {
     e.preventDefault()
     setBusy(true); setStatus('')
-    const raw = Object.fromEntries(new FormData(e.currentTarget).entries())
-    const text = [
-      'Portfolio contact request',
-      `Name: ${raw.name}`,
-      `Email: ${raw.email}`,
-      `Phone: ${raw.phone || 'Not provided'}`,
-      `Subject: ${raw.subject || 'Portfolio enquiry'}`,
-      `Message: ${raw.message}`,
-    ].join('\\n')
-    const whatsappUrl = `https://wa.me/919164690169?text=${encodeURIComponent(text)}`
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
-    setStatus('WhatsApp opened with your details. Tap Send in WhatsApp to deliver the message.')
-    setBusy(false)
+    const form = e.currentTarget
+    const raw = Object.fromEntries(new FormData(form).entries())
+    const data = { ...raw, phone: raw.phone || '', consent: raw.consent === 'on' }
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      })
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.error || 'WhatsApp could not send your message.')
+      form.reset()
+      setStatus('Thanks! Your message was sent to Umme on WhatsApp.')
+    } catch (error) {
+      setStatus(error.message || 'WhatsApp could not send your message. Please try again later.')
+    } finally {
+      setBusy(false)
+    }
   }
 
   return <main className={`site ${tone}`}>
@@ -65,7 +70,7 @@ export default function App() {
 
     <section className="section" id="projects"><div className="section-kicker">03 / SELECTED WORK</div><div className="section-head"><h2>Featured <span>Projects</span></h2><p>Products and platforms I’ve helped bring to life.</p></div><div className="project-grid">{projects.map(([title, desc, tags], i) => <article className="project-card" key={title}><div className={`project-visual visual-${i+1}`}><span>0{i+1}</span><b>{title}</b><i>✳</i></div><div className="project-body"><div className="project-title"><h3>{title}</h3><ArrowUpRight size={19}/></div><p>{desc}</p><div className="chips">{tags.map(t => <span key={t}>{t}</span>)}</div></div></article>)}</div></section>
 
-    <section className="section contact shaded" id="contact"><div className="section-kicker">04 / LET’S CONNECT</div><div className="contact-grid"><div><h2>Have a project in <span>mind?</span></h2><p>I’m open to conversations about meaningful software and new opportunities. Send me a note and I’ll get back to you.</p><a className="email-link" href="mailto:asmakashif204@gmail.com">asmakashif204@gmail.com ↗</a><p className="contact-note">You can also reach me on <a href="https://www.linkedin.com/in/umme-asma-sultana-49b392187/" target="_blank" rel="noreferrer">LinkedIn</a>.</p></div><form className="contact-form" onSubmit={submit}><div className="form-row"><label>Name<input name="name" required maxLength="100" placeholder="Your name"/></label><label>Email<input type="email" name="email" required maxLength="254" placeholder="you@example.com"/></label></div><label>Phone <span className="optional">(optional)</span><input type="tel" name="phone" maxLength="30" placeholder="Your phone number"/></label><label>Subject<input name="subject" required maxLength="160" placeholder="What would you like to discuss?"/></label><label>Message<textarea name="message" required minLength="10" maxLength="3000" rows="5" placeholder="Tell me a little about what you have in mind…"/></label><label className="consent"><input type="checkbox" name="consent" required/> I agree that my details may be used to respond to this message.</label><input className="hp" type="text" name="website" tabIndex="-1" autoComplete="off"/><button className="button primary" type="submit" disabled={busy}>{busy ? 'Sending…' : 'Send message'} <ArrowUpRight size={18}/></button>{status && <p className="form-status" role="status">{status}</p>}<small className="privacy">Your details are used only to respond to your message.</small></form></div></section>
+    <section className="section contact shaded" id="contact"><div className="section-kicker">04 / LET’S CONNECT</div><div className="contact-grid"><div><h2>Have a project in <span>mind?</span></h2><p>I’m open to conversations about meaningful software and new opportunities. Send me a note and I’ll get back to you.</p><a className="email-link" href="mailto:asmakashif204@gmail.com">asmakashif204@gmail.com ↗</a><p className="contact-note">You can also reach me on <a href="https://www.linkedin.com/in/umme-asma-sultana-49b392187/" target="_blank" rel="noreferrer">LinkedIn</a>.</p></div>{window.location.hostname !== 'asmakashif.github.io' && <form className="contact-form" onSubmit={submit}><div className="form-row"><label>Name<input name="name" required maxLength="100" placeholder="Your name"/></label><label>Email<input type="email" name="email" required maxLength="254" placeholder="you@example.com"/></label></div><label>Phone <span className="optional">(optional)</span><input type="tel" name="phone" maxLength="30" placeholder="Your phone number"/></label><label>Subject<input name="subject" required maxLength="160" placeholder="What would you like to discuss?"/></label><label>Message<textarea name="message" required minLength="10" maxLength="3000" rows="5" placeholder="Tell me a little about what you have in mind…"/></label><label className="consent"><input type="checkbox" name="consent" required/> I agree that my details may be used to respond to this message.</label><input className="hp" type="text" name="website" tabIndex="-1" autoComplete="off"/><button className="button primary" type="submit" disabled={busy}>{busy ? 'Sending…' : 'Send message'} <ArrowUpRight size={18}/></button>{status && <p className="form-status" role="status">{status}</p>}<small className="privacy">Your details are used only to respond to your message.</small></form>}</div></section>
 
     <footer className="footer"><a className="brand" href="#home">Umme Asma<span>.</span></a><span>Senior Software Developer · Bengaluru</span><span>© {new Date().getFullYear()}</span></footer>
   </main>
