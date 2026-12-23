@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Mail, Moon, Sun, ArrowUpRight, Menu, X } from 'lucide-react'
+import { Mail, Moon, Sun, ArrowUpRight, Menu, X, Code2, Workflow, Database, ShieldCheck } from 'lucide-react'
 import profilePhoto from './assets/asma-profile.jpg'
 
 const skills = [
@@ -78,7 +78,7 @@ export default function App() {
 
     <section className="section about" id="about"><div className="section-kicker">01 / ABOUT</div><div className="about-grid"><div className="about-art"><div className="about-frame"><span>AS</span><small>Software with purpose.</small></div></div><article><h2>About <span>Me</span></h2><p>I’m a Senior Software Developer with 8+ years of experience creating and improving web applications. I enjoy solving real product problems, shaping responsive interfaces, and collaborating across teams to deliver quality software.</p><p>My work spans enterprise platforms, e-commerce, learning tools, and public service applications. I care about clean code, thoughtful user experiences, and measurable outcomes.</p><div className="stats"><div><b>5+</b><small>Education</small></div><div><b>8+</b><small>Years Experience</small></div><div><b>5+</b><small>Projects Completed</small></div></div><a className="text-link" href="https://www.linkedin.com/in/umme-asma-sultana-49b392187/" target="_blank" rel="noreferrer">More about my experience ↗</a></article></div></section>
 
-    <section className="section shaded" id="skills"><div className="section-kicker">02 / WHAT I DO</div><div className="section-head"><h2>Skills & <span>Tools</span></h2><p>Technologies and practices I use to deliver production-ready applications.</p></div><div className="skill-grid">{skills.map(([group, ...items]) => <article className="skill-card" key={group}><div className="skill-mark">✳</div><h3>{group}</h3><div className="chips">{items.map(item => <span key={item}>{item}</span>)}</div></article>)}</div></section>
+    <section className="section shaded" id="skills"><div className="section-kicker">02 / WHAT I DO</div><div className="section-head"><h2>Skills & <span>Tools</span></h2><p>Technologies and practices I use to deliver production-ready applications.</p></div><div className="skill-grid">{skills.map(([group, Icon, ...items]) => <article className="skill-card" key={group}><div className="skill-mark"><Icon size={25} strokeWidth={1.8}/></div><h3>{group}</h3><div className="chips">{items.map(item => <span key={item}>{item}</span>)}</div></article>)}</div></section>
 
     <section className="section" id="projects"><div className="section-kicker">03 / SELECTED WORK</div><div className="section-head"><h2>Featured <span>Projects</span></h2><p>Products and platforms I’ve helped bring to life.</p></div><ProjectGrid items={projects.slice(0, 3)}/>{projects.length > 3 && <a className="button primary projects-more" href={`${import.meta.env.BASE_URL}projects.html`}>View all projects <ArrowUpRight size={18}/></a>}</section>
 
