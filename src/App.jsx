@@ -17,12 +17,17 @@ const projects = [
   ['BESCOM IPGRS', 'Public grievance redressal application for tracking requests and resolutions.', ['Angular', 'TypeScript', 'APIs']],
 ]
 
+function ProjectGrid({ items }) {
+  return <div className="project-grid">{items.map(([title, desc, tags], i) => <article className="project-card" key={title}><div className={`project-visual visual-${i+1}`}><span>0{i+1}</span><b>{title}</b><i>✳</i></div><div className="project-body"><div className="project-title"><h3>{title}</h3><ArrowUpRight size={19}/></div><p>{desc}</p><div className="chips">{tags.map(t => <span key={t}>{t}</span>)}</div></div></article>)}</div>
+}
+
 export default function App() {
   const [dark, setDark] = useState(true)
   const [menu, setMenu] = useState(false)
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
   const tone = dark ? 'dark' : 'light'
+  const projectsOnly = window.location.pathname.endsWith('/projects.html')
 
   async function submit(e) {
     e.preventDefault()
@@ -47,6 +52,12 @@ export default function App() {
     }
   }
 
+  if (projectsOnly) return <main className={`site ${tone}`}>
+    <header className="nav-wrap project-nav"><nav className="nav"><a className="brand" href={import.meta.env.BASE_URL}>Portfolio<span>.</span></a><a className="text-link" href={import.meta.env.BASE_URL}>← Back to portfolio</a></nav></header>
+    <section className="section projects-only"><div className="section-kicker">SELECTED WORK</div><div className="section-head"><h2>All <span>Projects</span></h2><p>Products and platforms I’ve helped bring to life.</p></div><ProjectGrid items={projects}/></section>
+    <footer className="footer"><a className="brand" href={import.meta.env.BASE_URL}>Umme Asma<span>.</span></a><span>Senior Software Developer · Bengaluru</span><span>© {new Date().getFullYear()}</span></footer>
+  </main>
+
   return <main className={`site ${tone}`}>
     <header className="nav-wrap"><nav className="nav">
       <a className="brand" href="#home">Portfolio<span>.</span></a>
@@ -68,9 +79,9 @@ export default function App() {
 
     <section className="section shaded" id="skills"><div className="section-kicker">02 / WHAT I DO</div><div className="section-head"><h2>Skills & <span>Tools</span></h2><p>Technologies and practices I use to deliver production-ready applications.</p></div><div className="skill-grid">{skills.map(([group, ...items]) => <article className="skill-card" key={group}><div className="skill-mark">✳</div><h3>{group}</h3><div className="chips">{items.map(item => <span key={item}>{item}</span>)}</div></article>)}</div></section>
 
-    <section className="section" id="projects"><div className="section-kicker">03 / SELECTED WORK</div><div className="section-head"><h2>Featured <span>Projects</span></h2><p>Products and platforms I’ve helped bring to life.</p></div><div className="project-grid">{projects.map(([title, desc, tags], i) => <article className="project-card" key={title}><div className={`project-visual visual-${i+1}`}><span>0{i+1}</span><b>{title}</b><i>✳</i></div><div className="project-body"><div className="project-title"><h3>{title}</h3><ArrowUpRight size={19}/></div><p>{desc}</p><div className="chips">{tags.map(t => <span key={t}>{t}</span>)}</div></div></article>)}</div></section>
+    <section className="section" id="projects"><div className="section-kicker">03 / SELECTED WORK</div><div className="section-head"><h2>Featured <span>Projects</span></h2><p>Products and platforms I’ve helped bring to life.</p></div><ProjectGrid items={projects.slice(0, 3)}/>{projects.length > 3 && <a className="button primary projects-more" href={`${import.meta.env.BASE_URL}projects.html`}>View all projects <ArrowUpRight size={18}/></a>}</section>
 
-    <section className="section contact shaded" id="contact"><div className="section-kicker">04 / LET’S CONNECT</div><div className="contact-grid"><div><h2>Have a project in <span>mind?</span></h2><p>I’m open to conversations about meaningful software and new opportunities. Send me a note and I’ll get back to you.</p><a className="email-link" href="mailto:asmakashif204@gmail.com">asmakashif204@gmail.com ↗</a><p className="contact-note">You can also reach me on <a href="https://www.linkedin.com/in/umme-asma-sultana-49b392187/" target="_blank" rel="noreferrer">LinkedIn</a>.</p></div>{window.location.hostname !== 'asmakashif.github.io' && <form className="contact-form" onSubmit={submit}><div className="form-row"><label>Name<input name="name" required maxLength="100" placeholder="Your name"/></label><label>Email<input type="email" name="email" required maxLength="254" placeholder="you@example.com"/></label></div><label>Phone <span className="optional">(optional)</span><input type="tel" name="phone" maxLength="30" placeholder="Your phone number"/></label><label>Subject<input name="subject" required maxLength="160" placeholder="What would you like to discuss?"/></label><label>Message<textarea name="message" required minLength="10" maxLength="3000" rows="5" placeholder="Tell me a little about what you have in mind…"/></label><label className="consent"><input type="checkbox" name="consent" required/> I agree that my details may be used to respond to this message.</label><input className="hp" type="text" name="website" tabIndex="-1" autoComplete="off"/><button className="button primary" type="submit" disabled={busy}>{busy ? 'Sending…' : 'Send message'} <ArrowUpRight size={18}/></button>{status && <p className="form-status" role="status">{status}</p>}<small className="privacy">Your details are used only to respond to your message.</small></form>}</div></section>
+    <section className="section contactshaded" id="contact"><div className="section-kicker">04 / LET’S CONNECT</div><div className="contact-grid"><div><h2>Have a project in <span>mind?</span></h2><p>I’m open to conversations about meaningful software and new opportunities. Send me a note and I’ll get back to you.</p><a className="email-link" href="mailto:asmakashif204@gmail.com">asmakashif204@gmail.com ↗</a><p className="contact-note">You can also reach me on <a href="https://www.linkedin.com/in/umme-asma-sultana-49b392187/" target="_blank" rel="noreferrer">LinkedIn</a>.</p></div>{window.location.hostname !== 'asmakashif.github.io' && <form className="contact-form" onSubmit={submit}><div className="form-row"><label>Name<input name="name" required maxLength="100" placeholder="Your name"/></label><label>Email<input type="email" name="email" required maxLength="254" placeholder="you@example.com"/></label></div><label>Phone <span className="optional">(optional)</span><input type="tel" name="phone" maxLength="30" placeholder="Your phone number"/></label><label>Subject<input name="subject" required maxLength="160" placeholder="What would you like to discuss?"/></label><label>Message<textarea name="message" required minLength="10" maxLength="3000" rows="5" placeholder="Tell me a little about what you have in mind…"/></label><label className="consent"><input type="checkbox" name="consent" required/> I agree that my details may be used to respond to this message.</label><input className="hp" type="text" name="website" tabIndex="-1" autoComplete="off"/><button className="button primary" type="submit" disabled={busy}>{busy ? 'Sending…' : 'Send message'} <ArrowUpRight size={18}/></button>{status && <p className="form-status" role="status">{status}</p>}<small className="privacy">Your details are used only to respond to your message.</small></form>}</div></section>
 
     <footer className="footer"><a className="brand" href="#home">Umme Asma<span>.</span></a><span>Senior Software Developer · Bengaluru</span><span>© {new Date().getFullYear()}</span></footer>
   </main>
