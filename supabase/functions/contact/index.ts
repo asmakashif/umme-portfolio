@@ -102,4 +102,3 @@ Deno.serve(async (request: Request) => {
   const [emailSent, smsSent] = await Promise.all([emailTask, smsTask]);
   return json({ ok: true, notifications: { email: emailSent, sms: smsSent } }, 200, origin);
 });
-

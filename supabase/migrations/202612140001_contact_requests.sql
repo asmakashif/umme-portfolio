@@ -51,4 +51,3 @@ $$;
 
 revoke all on function public.allow_contact_attempt(text) from public, anon, authenticated;
 grant execute on function public.allow_contact_attempt(text) to service_role;
-

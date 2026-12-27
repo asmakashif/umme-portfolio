@@ -1,56 +1,36 @@
-# Umme Asma Sultana — Developer Portfolio
+# Umme Asma Sultana — Portfolio
 
-A responsive personal portfolio built with **React 19** and **Vite**, featuring a dark interface with orange accents. The site is deployed with GitHub Pages.
-
-**Live portfolio:** https://asmakashif.github.io/umme-portfolio/
-
-## Tech stack
-
-- React 19
-- Vite 7
-- Tailwind CSS 4
-- Framer Motion
-- AOS (Animate On Scroll)
-- Lucide React and React Icons
-- Supabase Edge Functions (optional contact-form backend)
+A responsive React/Vite portfolio following the dark, orange-accented layout of the reference site. It includes Tailwind CSS and responsive custom styling.
 
 ## Run locally
 
-Requirements: Node.js and npm.
+From this folder run:
 
-```bash
+```powershell
 npm install
-npm run dev
+npm start
 ```
 
-Vite prints the local development URL in the terminal (normally http://localhost:5173).
+## Resume download
 
-## Available scripts
+The hero displays a direct-download CV button when `src/assets/Umme_AsmaSultana_Resume.pdf` is present. Add the actual ATS-friendly CV PDF at that path before building and deploying; no placeholder document is included.
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start the local development server |
-| `npm run build` | Create the production build in `dist/` |
-| `npm run preview` | Preview the production build locally |
-| `npm run lint` | Run ESLint |
+## Contact form architecture
 
-## Deployment
+The static site sends form submissions to a Supabase Edge Function. The function validates and rate-limits submissions, stores them in a private Postgres table, then sends an email alert through Resend and an SMS alert through Twilio. The visitor phone field is optional.
 
-The portfolio is hosted on GitHub Pages. The repository includes a GitHub Actions workflow that builds the site and publishes the output to the `gh-pages` branch when changes are pushed to `main`.
+The Supabase migration, function, and configuration are under `supabase/`. Configure the public client values in `.env.local` for local use. Never put provider secrets in frontend code or commit them to Git.
 
-For contact-form deployment and required GitHub Actions/Supabase secrets, follow [CONTACT_SETUP.md](./CONTACT_SETUP.md).
+To connect the form:
 
-## Contact form and secrets
+1. Create a Supabase project and apply `supabase/migrations/202612140001_contact_requests.sql`.
+2. Deploy the `contact` Edge Function.
+3. Add `OWNER_EMAIL`, `OWNER_PHONE`, `RESEND_API_KEY`, `RESEND_FROM`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, and `TWILIO_FROM` as Supabase Edge Function secrets. Use `supabase/.env.example` as a checklist. Put provider secrets only in Supabase, never in Angular code or GitHub.
+4. Add `VITE_SUPABASE_FUNCTION_URL` and `VITE_SUPABASE_ANON_KEY` as repository Actions secrets. The Pages workflow injects these at build time. The anon key is a public client key; keep the service-role and provider keys private.
+5. Push to `main` to rebuild and deploy the site. Without the two `VITE_SUPABASE_*` repository secrets, the form links visitors to email instead.
 
-The contact form can use a Supabase Edge Function to validate and store submissions and send owner notifications through Resend and Twilio. Provider credentials must be stored as Supabase Edge Function secrets—not in frontend source code or committed files.
+Resend requires a verified sender domain. SMS delivery to India depends on the selected Twilio route and its requirements; international SMS can be one-way and may replace the sender ID. Check the current provider rules before enabling it.
 
-The form can fall back to an email link when the public Supabase function configuration is not supplied. See [CONTACT_SETUP.md](./CONTACT_SETUP.md) for setup instructions.
+## GitHub Pages
 
-## Repository
-
-- GitHub: https://github.com/asmakashif/umme-portfolio
-- Live site: https://asmakashif.github.io/umme-portfolio/
-
----
-
-© Umme Asma Sultana
+The repository workflow builds the app and publishes its browser output to the existing `gh-pages` branch. `npm start` runs the local production preview at `http://localhost:4200/`.

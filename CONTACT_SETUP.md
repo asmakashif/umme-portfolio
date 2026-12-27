@@ -25,4 +25,3 @@ Add these repository Actions secrets under `asmakashif/umme-portfolio` → Setti
 - `VITE_SUPABASE_ANON_KEY`: the project's public anon key
 
 The publish workflow builds and updates `gh-pages` on every push to `main`. For local work, create `.env.local` with the same two `VITE_` values. Do not add a service-role, Resend, or Twilio key to GitHub Actions or browser code. Store those credentials only as Supabase Edge Function secrets.
-
