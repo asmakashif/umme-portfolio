@@ -20,8 +20,8 @@ const projectGroups = {
   personal: [
     { title: 'JobPilot AI', description: 'AI-powered job tracking application.', technologies: ['Angular', 'TypeScript', 'RxJS', 'Local Storage'] },
     { title: 'CRM Application', description: 'CRM demo with Supabase authentication and password recovery.', technologies: ['Next.js', 'React', 'TypeScript', 'Supabase'], links: [{ label: 'Live demo', href: 'https://crm-password-recovery.amplify.app/login' }, { label: 'GitHub', href: 'https://github.com/asmakashif/crm-password-recovery' }] },
-    { title: 'Personal Expense Tracker', description: 'A personal tool for tracking expenses.', technologies: ['PHP', 'HTML', 'CSS', 'JavaScript'], links: [{ label: 'Live demo', href: 'https://expense-tracker.infinityfree.me/login.php' }] },
-    { title: 'Nexora AI', description: 'An AI-focused web experience.', technologies: [], links: [{ label: 'Live demo', href: 'https://asmakashif.github.io/nexora-ai/' }] },
+    { title: 'Personal Expense Tracker', description: 'A personal tool for tracking expenses.', technologies: ['PHP', 'HTML', 'CSS', 'JavaScript'], links: [{ label: 'Live demo', href: 'https://expense-tracker.infinityfree.me/login.php' }, { label: 'GitHub', href: 'https://github.com/asmakashif/personal-expense-tracker' }] },
+    { title: 'Nexora AI', description: 'An AI-focused web experience.', technologies: ['HTML', 'CSS', 'JavaScript'], links: [{ label: 'Live demo', href: 'https://asmakashif.github.io/nexora-ai/' }, { label: 'GitHub', href: 'https://github.com/asmakashif/nexora-ai' }] },
   ],
 }
 
