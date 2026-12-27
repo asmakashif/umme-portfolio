@@ -26,7 +26,7 @@ const projectGroups = {
 }
 
 function ProjectGrid({ items }) {
-  return <div className="project-grid">{items.map((project, i) => <article className="project-card" key={project.title}><div className={`project-visual visual-${(i % 6) + 1}`}><span>0{i+1}</span><b>{project.title}</b><i>✳</i></div><div className="project-body"><div className="project-title"><h3>{project.title}</h3><ArrowUpRight size={19}/></div><p>{project.description}</p>{project.technologies?.length > 0 && <div className="chips">{project.technologies.map(technology => <span key={technology}>{technology}</span>)}</div>}{project.links?.length > 0 && <div className="project-links">{project.links.map(link => <a className="project-link" href={link.href} key={link.label} target="_blank" rel="noreferrer">{link.label} <ArrowUpRight size={15}/></a>)}</div>}</div></article>)}</div>
+  return <div className="project-grid">{items.map((project, i) => <article className="project-card" key={project.title}><div className={`project-visual visual-${(i % 6) + 1}`}><span>0{i+1}</span><b>{project.title}</b><i>✳</i></div><div className="project-body"><div className="project-title"><h3>{project.title}</h3><ArrowUpRight size={19}/></div><p>{project.description}</p>{project.technologies?.length > 0 ? <div className="chips">{project.technologies.map(technology => <span key={technology}>{technology}</span>)}</div> : <p className="project-stack-note">Technology stack not listed yet.</p>}{project.links?.length > 0 && <div className="project-links">{project.links.map(link => <a className="project-link" href={link.href} key={link.label} target="_blank" rel="noreferrer">{link.label} <ArrowUpRight size={15}/></a>)}</div>}</div></article>)}</div>
 }
 
 function ProjectTabs({ active, onChange }) {
