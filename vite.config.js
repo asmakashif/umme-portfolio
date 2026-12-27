@@ -104,7 +104,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   return {
     plugins: [react(), tailwindcss(), localWhatsAppApi(env)],
-    base: '/',
+    base: '/umme-portfolio/',
     build: {
       rollupOptions: {
         input: {
