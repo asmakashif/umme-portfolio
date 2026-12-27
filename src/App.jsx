@@ -19,8 +19,8 @@ const projectGroups = {
   ],
   personal: [
     { title: 'JobPilot AI', description: 'AI-powered job tracking application.', technologies: ['Angular', 'TypeScript', 'RxJS', 'Local Storage'] },
-    { title: 'CRM Application', description: 'CRM demo with Supabase authentication and password recovery.', technologies: ['Next.js', 'React', 'TypeScript', 'Supabase'], links: [{ label: 'GitHub', href: 'https://github.com/asmakashif/crm-password-recovery' }] },
-    { title: 'Personal Expense Tracker', description: 'A personal tool for tracking expenses.', technologies: [] },
+    { title: 'CRM Application', description: 'CRM demo with Supabase authentication and password recovery.', technologies: ['Next.js', 'React', 'TypeScript', 'Supabase'], links: [{ label: 'Live demo', href: 'https://crm-password-recovery.amplify.app/login' }, { label: 'GitHub', href: 'https://github.com/asmakashif/crm-password-recovery' }] },
+    { title: 'Personal Expense Tracker', description: 'A personal tool for tracking expenses.', technologies: ['PHP', 'HTML', 'CSS', 'JavaScript'], links: [{ label: 'Live demo', href: 'https://expense-tracker.infinityfree.me/login.php' }] },
     { title: 'Portfolio Website', description: 'A portfolio showcasing professional experience and projects.', technologies: ['React', 'Vite', 'Tailwind CSS', 'Lucide'], links: [{ label: 'Live demo', href: 'https://asmakashif.github.io/umme-portfolio/' }, { label: 'GitHub', href: 'https://github.com/asmakashif/umme-portfolio' }] },
   ],
 }
